@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - ExpenseTracker{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Dashboard</h2>
+    <div>
+      <a class="btn btn-success me-2" href="/add">Add Expense</a>
+      <a class="btn btn-outline-secondary" href="/logout">Logout</a>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">Total Expense</h5>
+      <p class="card-text display-6">₹{{ total }}</p>
+    </div>
+  </div>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Amount (₹)</th>
+        <th>Category</th>
+        <th>Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in expenses %}
+      <tr>
+        <td>₹{{ '%.2f'|format(e[2]) }}</td>
+        <td>{{ e[3] }}</td>
+        <td>{{ e[4] }}</td>
+        <td>
+          <a class="btn btn-sm btn-primary" href="/edit/{{ e[0] }}">Edit</a>
+          <a class="btn btn-sm btn-danger" href="/delete/{{ e[0] }}" onclick="return confirm('Delete this entry?');">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+{% endblock %}

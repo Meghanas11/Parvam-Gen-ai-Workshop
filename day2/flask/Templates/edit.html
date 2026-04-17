@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Expense - ExpenseTracker{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <h2>Edit Expense</h2>
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label">Amount</label>
+          <input class="form-control" name="amount" value="{{ expense[2] }}">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Category</label>
+          <input class="form-control" name="category" value="{{ expense[3] }}">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Date</label>
+          <input class="form-control" name="date" value="{{ expense[4] }}">
+        </div>
+        <button class="btn btn-primary">Update</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}
